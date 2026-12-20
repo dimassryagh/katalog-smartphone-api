@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "Katalog Smartphone API",
+    "description": "Koleksi API Katalog Smartphone. Ubah variabel token untuk menguji endpoint protected; nilainya sengaja kosong.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nama Pengguna\",\n  \"email\": \"pengguna@example.test\",\n  \"password\": \"<password-lokal>\",\n  \"password_confirmation\": \"<password-lokal>\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/register",
+            "description": "Register user baru. Expected: 201 Created."
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pengguna@example.test\",\n  \"password\": \"<password-lokal>\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/login",
+            "description": "Login dan dapatkan token Sanctum. Expected: 200 OK."
+          }
+        },
+        {
+          "name": "Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "url": "{{base_url}}/profile",
+            "description": "Melihat profil dengan token valid. Expected: 200 OK. Untuk menguji token palsu, ubah token sementara menjadi nilai placeholder yang tidak valid."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "url": "{{base_url}}/logout",
+            "description": "Menghapus token aktif. Expected: 200 OK."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Smartphones",
+      "item": [
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/smartphones",
+            "description": "Mendapatkan daftar smartphone. Expected: 200 OK."
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/smartphones/1",
+            "description": "Mendapatkan detail smartphone. Expected: 200 OK; ID yang tidak tersedia menghasilkan 404."
+          }
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand\": \"Contoh Brand\",\n  \"model\": \"Contoh Model\",\n  \"storage\": 256\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/smartphones",
+            "description": "Membuat data smartphone. Expected: 201 Created dengan token valid; 401 tanpa token; 422 jika data tidak valid."
+          }
+        },
+        {
+          "name": "Update PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand\": \"Contoh Brand\",\n  \"model\": \"Contoh Model Baru\",\n  \"storage\": 512\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/smartphones/1",
+            "description": "Mengganti seluruh atribut smartphone. Ketiga atribut wajib. Expected: 200 OK."
+          }
+        },
+        {
+          "name": "Update PATCH",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storage\": 512\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/smartphones/1",
+            "description": "Memperbarui sebagian atribut smartphone. Expected: 200 OK."
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "url": "{{base_url}}/smartphones/1",
+            "description": "Menghapus smartphone. Expected: 204 No Content; detail ID yang telah dihapus menghasilkan 404."
+          }
+        }
+      ]
+    }
+  ]
+}
